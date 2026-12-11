@@ -11,10 +11,14 @@ use ClaimBridge\Medula\Dto\HastaKabul\EKDSBelgeGerekenTakipCevapDVO;
 use ClaimBridge\Medula\Dto\HastaKabul\EKDSBelgeGerekenTakipDVO;
 use ClaimBridge\Medula\Dto\HastaKabul\HastaBilgileriDVO;
 use ClaimBridge\Medula\Dto\HastaKabul\ProvizyonCevapDVO;
+use ClaimBridge\Medula\Dto\HastaKabul\TakipDVO;
 use ClaimBridge\Medula\Dto\HizmetKayit\HizmetKayitCevapDVO;
 use ClaimBridge\Medula\Enum\DevredilenKurum;
+use ClaimBridge\Medula\Enum\ProvizyonTipi;
 use ClaimBridge\Medula\Enum\SigortaliTuru;
 use ClaimBridge\Medula\Enum\SonucKodu;
+use ClaimBridge\Medula\Enum\TakipDurumu;
+use ClaimBridge\Medula\Enum\TakipTipi;
 use ClaimBridge\Medula\Spec\BundleLoader;
 use ClaimBridge\Medula\Transport\SandboxHttpTransport;
 use PHPUnit\Framework\Attributes\Test;
@@ -250,6 +254,86 @@ final class OutputDtoTest extends TestCase
         $this->assertSame(202611, $row->evrakID);
         $this->assertSame('0000', $row->sonucKodu);
         $this->assertStringStartsWith('SYNTHETIC_', (string) $row->dogrulananTCKimlikNo);
+    }
+
+    #[Test]
+    public function tracking_read_response_parses_into_takip_dvo(): void
+    {
+        $session = $this->session();
+        $admission = $session->hastaKabul([
+            'saglikTesisKodu' => 1,
+            'hastaTCKimlikNo' => 'SYNTHETIC_TC_000000001',
+            'sigortaliTuru' => '1',
+            'devredilenKurum' => '1',
+            'provizyonTarihi' => '2026-12-11',
+            'provizyonTipi' => 'N',
+            'tedaviTuru' => 'A',
+            'tedaviTipi' => '0',
+            'takipTipi' => 'N',
+            'bransKodu' => '1',
+            'ktsHbysKodu' => 'SYNTHETIC_HBYS_001',
+        ]);
+        $this->assertSame('0000', $admission->sonucKodu);
+
+        // Sandbox v0.8.2: the read returns every column of Tablo 4.1.2.b,
+        // composed from the admission the session just made.
+        $read = $session->call('medula.hastane.hasta-kabul.hasta-kabul-oku', [
+            'saglikTesisKodu' => 1,
+            'ktsHbysKodu' => 'SYNTHETIC_HBYS_001',
+        ]);
+
+        $dto = TakipDVO::fromArray($read->raw());
+
+        $this->assertSame('0000', $dto->sonucKodu);
+        $this->assertSame($admission->raw()['takipNo'] ?? null, $dto->takipNo);
+        $this->assertSame(TakipTipi::from('N'), $dto->takipTipi);
+        $this->assertSame(TakipDurumu::from('0'), $dto->takipDurumu);
+        $this->assertSame(ProvizyonTipi::from('N'), $dto->proviyonTipi);
+        $this->assertSame('1', $dto->bransKodu);
+        $this->assertSame(1, $dto->tesisKodu);
+        /** @var array<string, mixed> $rawHasta */
+        $rawHasta = $dto->HastaBilgileri;
+        $hasta = HastaBilgileriDVO::fromArray($rawHasta);
+        $this->assertSame(SigortaliTuru::from('1'), $hasta->sigortaliTuru);
+
+        // The sandbox row carries the registered columns plus its usual
+        // request echo (the facility code, which is not a table column).
+        $raw = $read->raw();
+        $this->assertSame(
+            [],
+            array_values(array_diff(array_keys($dto->toArray()), array_keys($raw))),
+        );
+        $this->assertSame(
+            ['saglikTesisKodu'],
+            array_values(array_diff(array_keys($raw), array_keys($dto->toArray()))),
+        );
+    }
+
+    #[Test]
+    public function treatment_type_update_response_keeps_the_new_treatment_type(): void
+    {
+        $session = $this->session();
+        $this->admit($session);
+
+        $update = $session->call('medula.hastane.hasta-kabul.update-tedavi-tipi', [
+            'saglikTesisKodu' => 1,
+            'yeniTedaviTipi' => 1,
+            'ktsHbysKodu' => 'SYNTHETIC_HBYS_001',
+        ]);
+
+        $dto = TakipDVO::fromArray($update->raw());
+
+        $this->assertSame('0000', $dto->sonucKodu);
+        $this->assertSame('1', $dto->tedaviTipi?->value);
+        // The record keeps the new treatment type for a later read.
+        $read = $session->call('medula.hastane.hasta-kabul.hasta-kabul-oku', [
+            'saglikTesisKodu' => 1,
+            'ktsHbysKodu' => 'SYNTHETIC_HBYS_001',
+        ]);
+        $this->assertSame(
+            '1',
+            TakipDVO::fromArray($read->raw())->tedaviTipi?->value,
+        );
     }
 
     #[Test]
