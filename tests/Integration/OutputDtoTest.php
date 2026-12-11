@@ -7,6 +7,8 @@ namespace ClaimBridge\Medula\Tests\Integration;
 use ClaimBridge\Medula\Client\ClaimSession;
 use ClaimBridge\Medula\Client\MedulaClient;
 use ClaimBridge\Medula\Dto\FaturaKayit\FaturaCevapDVO;
+use ClaimBridge\Medula\Dto\HastaKabul\EKDSBelgeGerekenTakipCevapDVO;
+use ClaimBridge\Medula\Dto\HastaKabul\EKDSBelgeGerekenTakipDVO;
 use ClaimBridge\Medula\Dto\HastaKabul\ProvizyonCevapDVO;
 use ClaimBridge\Medula\Dto\HizmetKayit\HizmetKayitCevapDVO;
 use ClaimBridge\Medula\Enum\SonucKodu;
@@ -184,6 +186,35 @@ final class OutputDtoTest extends TestCase
             'ktsHbysKodu' => 'SYNTHETIC_HBYS_001',
         ]);
         $this->assertSame('0000', $hizmet->sonucKodu);
+    }
+
+    #[Test]
+    public function ekds_document_query_response_parses_into_cevap_and_row_dtos(): void
+    {
+        $session = $this->session();
+
+        // Sandbox v0.8.0: one EKDSBelgeGerekenTakipDVO row per the
+        // guide's Tablo 4.1.22.c (s.188), evrakID echoing the query.
+        $result = $session->call(
+            'medula.hastane.hasta-kabul.ekds-belge-gereken-takip-sorgu',
+            ['tesisKodu' => 1, 'evrakID' => 202611],
+        );
+
+        $dto = EKDSBelgeGerekenTakipCevapDVO::fromArray($result->raw());
+
+        $this->assertSame('0000', $dto->sonucKodu);
+        $this->assertCount(1, $dto->ekdsBelgeGerekenTakipDVO);
+        $rawRow = $dto->ekdsBelgeGerekenTakipDVO[0] ?? null;
+        $this->assertIsArray($rawRow);
+        /** @var array<string, mixed> $rawRow */
+        $row = EKDSBelgeGerekenTakipDVO::fromArray($rawRow);
+
+        // The sandbox row carries exactly the registered row-DTO columns.
+        $this->assertSame(array_keys($row->toArray()), array_keys($rawRow));
+        $this->assertSame(1, $row->siraNo);
+        $this->assertSame(202611, $row->evrakID);
+        $this->assertSame('0000', $row->sonucKodu);
+        $this->assertStringStartsWith('SYNTHETIC_', (string) $row->dogrulananTCKimlikNo);
     }
 
     #[Test]
