@@ -5,6 +5,36 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.9] — 2026-12-11
+
+### Changed
+
+- **Synced package + pinned bundle updated to spec v0.15.0** (the tracking
+  read completed): `TakipDVO` — the response of `hasta-kabul-oku` and
+  `update-tedavi-tipi` — gained the twenty-one guide columns the registry
+  had been missing (Tablo 4.1.2.b): the result pair, the dates,
+  `tesisKodu`, `donorTCKimlikNo`, `tedaviTuru`, `proviyonTipi`,
+  `tedaviTipi`, `HastaBilgileri`, `faturaTeslimNo`, `sevkDurumu`, the
+  newborn pair, `istisnaiHal`, `fatutaIptalHakki`, `faturaTarihi`,
+  `hastaTelefon`, `hastaAdres`, `kurumSevkTalepNo`,
+  `maluliyetSevkTarihi`. `TakipOkuGirisDVO` gained `yeniTedaviTipi`
+  (optional in its rule class). BundleLoader pins track v0.15.0.
+- **Note:** three names are the guide's own spellings and arrive verbatim
+  on the wire — `proviyonTipi`, `fatutaIptalHakki` and `HastaBilgileri`
+  (capital H; the admission response uses `hastaBilgileri`). The DTO
+  properties carry the same names.
+- **Note:** the recovered columns are inserted in guide order, so positional
+  constructor arguments of `TakipDVO` and `TakipOkuGirisDVO` shift — use
+  named arguments or `fromArray()`.
+
+### Added
+
+- **Tracking read tests** (works with sandbox v0.8.2): guide-ordered
+  columns, enum coercion of the six code columns, the patient composite
+  under the capital-letter key, the optional update column and its rule,
+  and two e2e checks — the tracking record echoed from the admission and
+  the treatment-type update kept for a later read.
+
 ## [0.8.8] — 2026-12-11
 
 ### Changed

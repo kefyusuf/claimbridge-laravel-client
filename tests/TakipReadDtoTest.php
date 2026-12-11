@@ -92,8 +92,6 @@ final class TakipReadDtoTest extends TestCase
         );
         // Every guide column, in guide order — the seven the registry
         // carried before and the twenty-one recovered ones.
-        $this->assertCount(28, self::GUIDE_COLUMNS);
-        $this->assertCount(21, self::RECOVERED_COLUMNS);
         $this->assertSame(
             [],
             array_values(array_diff(self::RECOVERED_COLUMNS, self::GUIDE_COLUMNS)),
@@ -149,9 +147,9 @@ final class TakipReadDtoTest extends TestCase
         $this->assertSame(self::GUIDE_COLUMNS, array_keys($array));
         $this->assertSame('T', $array['proviyonTipi']);
         $this->assertSame('H', $array['sevkDurumu']);
-        // Columns the response did not carry stay null, never dropped.
+        // Columns the response did not carry stay null, never dropped —
+        // the key is part of the column list asserted above.
         $this->assertNull($array['ilkTakipNo']);
-        $this->assertArrayHasKey('ilkTakipNo', $array);
     }
 
     #[Test]

@@ -21,6 +21,8 @@ final class TakipOkuGirisDVORules
         return [
         "saglikTesisKodu" => ['required', 'integer'],
         "takipNo" => ['required', 'string'],
+        // conditional: UpdateTedaviTipi call (method that changes the treatment type)
+        "yeniTedaviTipi" => ['nullable', 'integer'],
         "ktsHbysKodu" => ['required', 'string'],
         ];
     }
