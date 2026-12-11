@@ -5,6 +5,32 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.8] — 2026-12-11
+
+### Changed
+
+- **Synced package + pinned bundle updated to spec v0.14.0** (the admission
+  contract completed): three new DTO classes — `HastaBilgileriDVO`,
+  `SigortaliAdliGecmisDVO`, `YeniDoganBilgiDVO` — and `ProvizyonGirisDVO`
+  gained the eleven guide columns the registry had been missing
+  (`donorTCKimlikNo`, `vakaTarihi`, `vakaIl`/`vakaIlce`,
+  `kurumSevkTalepNo`, `maluliyetSevkTarihi`, …); `ProvizyonCevapDVO` gained
+  `hastaBilgileri` and `sigortaliAdliGecmisi`; `MalzemeBilgisiDVO` gained
+  `bransKodu`, `drTescilNo` and `firmaTanimlayiciNo` (`kdv` is required in
+  its rule class). The bundle carries 225 DVOs; BundleLoader pins track
+  v0.14.0.
+- **Note:** the recovered columns are inserted in guide order, so positional
+  constructor arguments of `ProvizyonGirisDVO` and `MalzemeBilgisiDVO`
+  shift — use named arguments or `fromArray()`.
+
+### Added
+
+- **Admission contract tests** (works with sandbox v0.8.1): enum coercion
+  and round trips of the patient, forensic-history and newborn DTOs, the
+  recovered input and material columns through `fromArray`/`toArray`, and
+  an e2e check that the sandbox's patient composite parses with exactly the
+  guide's columns.
+
 ## [0.8.7] — 2026-12-11
 
 ### Changed
