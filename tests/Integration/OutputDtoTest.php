@@ -9,8 +9,11 @@ use ClaimBridge\Medula\Client\MedulaClient;
 use ClaimBridge\Medula\Dto\FaturaKayit\FaturaCevapDVO;
 use ClaimBridge\Medula\Dto\HastaKabul\EKDSBelgeGerekenTakipCevapDVO;
 use ClaimBridge\Medula\Dto\HastaKabul\EKDSBelgeGerekenTakipDVO;
+use ClaimBridge\Medula\Dto\HastaKabul\HastaBilgileriDVO;
 use ClaimBridge\Medula\Dto\HastaKabul\ProvizyonCevapDVO;
 use ClaimBridge\Medula\Dto\HizmetKayit\HizmetKayitCevapDVO;
+use ClaimBridge\Medula\Enum\DevredilenKurum;
+use ClaimBridge\Medula\Enum\SigortaliTuru;
 use ClaimBridge\Medula\Enum\SonucKodu;
 use ClaimBridge\Medula\Spec\BundleLoader;
 use ClaimBridge\Medula\Transport\SandboxHttpTransport;
@@ -89,6 +92,38 @@ final class OutputDtoTest extends TestCase
         $row = $dto->takipler[0] ?? null;
         $this->assertIsArray($row);
         $this->assertSame($dto->takipNo, $row['takipNo'] ?? null);
+    }
+
+    #[Test]
+    public function admission_response_parses_its_patient_composite(): void
+    {
+        $session = $this->session();
+        $admission = $session->hastaKabul([
+            'saglikTesisKodu' => 1,
+            'hastaTCKimlikNo' => 'SYNTHETIC_TC_000000001',
+            'sigortaliTuru' => '1',
+            'devredilenKurum' => '1',
+            'provizyonTarihi' => '2026-12-11',
+            'provizyonTipi' => 'N',
+            'tedaviTuru' => 'A',
+            'tedaviTipi' => '0',
+            'takipTipi' => 'N',
+            'bransKodu' => '1',
+            'ktsHbysKodu' => 'SYNTHETIC_HBYS_001',
+        ]);
+
+        $dto = ProvizyonCevapDVO::fromArray($admission->raw());
+
+        // Sandbox v0.8.1: the patient composite carries exactly the guide's
+        // columns (Tablo 4.1.1.c) and its enum columns echo the request.
+        /** @var array<string, mixed> $rawHasta */
+        $rawHasta = $dto->hastaBilgileri;
+        $hasta = HastaBilgileriDVO::fromArray($rawHasta);
+        $this->assertSame(array_keys($hasta->toArray()), array_keys($rawHasta));
+        $this->assertSame(SigortaliTuru::from('1'), $hasta->sigortaliTuru);
+        $this->assertSame(DevredilenKurum::from('1'), $hasta->devredilenKurum);
+        // A plain admission carries no forensic history.
+        $this->assertSame([], $dto->sigortaliAdliGecmisi);
     }
 
     #[Test]
