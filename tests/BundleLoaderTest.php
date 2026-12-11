@@ -15,7 +15,7 @@ final class BundleLoaderTest extends TestCase
     {
         $bundle = BundleLoader::load(__DIR__.'/../resources/bundle.json');
 
-        $this->assertSame('0.14.0', $bundle->specVersion);
+        $this->assertSame('0.15.0', $bundle->specVersion);
         $this->assertCount(9, $bundle->services);
         $this->assertCount(77, $bundle->methods);
         $this->assertCount(225, $bundle->dvos);
