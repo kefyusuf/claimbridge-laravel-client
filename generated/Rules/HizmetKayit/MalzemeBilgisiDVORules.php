@@ -31,8 +31,12 @@ final class MalzemeBilgisiDVORules
         "malzemeTuru" => ['required', 'string', 'in:1,2,3'],
         "paketHaric" => ['required', 'string', 'max:1'],
         "katkiPayi" => ['required', 'string', 'max:1'],
-        "kdv" => ['nullable', 'integer'],
         "ozelDurum" => ['nullable', 'string', 'max:1'],
+        "kdv" => ['required', 'integer'],
+        "bransKodu" => ['required', 'string'],
+        "drTescilNo" => ['required', 'string'],
+        // conditional: operations dated after 01.09.2012
+        "firmaTanimlayiciNo" => ['nullable', 'string'],
         "cokluOzelDurum" => ['nullable', 'array'],
         "malzemeSatinAlisTarihi" => ['required', 'date', 'max:10'],
         "donorId" => ['nullable', 'string', 'max:20'],

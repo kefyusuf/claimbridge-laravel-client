@@ -34,11 +34,28 @@ final class ProvizyonGirisDVORules
         "takipTipi" => ['required', 'string', 'in:N,E,U,K,T,Y,P,S,C,F,B'],
         "takipNo" => ['nullable', 'string'],
         "istisnaiHal" => ['nullable', 'string'],
+        // conditional: newborn takip (first takip opened for the baby)
+        "yeniDoganBilgisi" => ['nullable', 'array'],
+        // conditional: retrospective closed inpatient takip request
+        "yatisBitisTarihi" => ['nullable', 'date', 'max:10'],
+        // conditional: donor takip request (first takip opened for the donor)
+        "donorTCKimlikNo" => ['nullable', 'string', 'max:11'],
+        // conditional: insured person abroad (Yurtdisi sigortali)
+        "yakinlikKodu" => ['nullable', 'string'],
+        "plakaNo" => ['nullable', 'string'],
+        "yesilKartSevkEdenTesisKodu" => ['nullable', 'integer'],
         // conditional: first takip request
         "hastaTelefon" => ['nullable', 'string', 'max:10'],
         // conditional: first takip request
         "hastaAdres" => ['nullable', 'string', 'max:100'],
+        "vakaTarihi" => ['nullable', 'date', 'max:10'],
         "ktsHbysKodu" => ['required', 'string'],
+        // conditional: takipTipi is C (Kurum Sevkli) or S (Kurum Sevkli Kontrol Muayenesi)
+        "kurumSevkTalepNo" => ['nullable', 'string'],
+        // conditional: takipTipi is C (Kurum Sevkli) or S (Kurum Sevkli Kontrol Muayenesi)
+        "maluliyetSevkTarihi" => ['nullable', 'date'],
+        "vakaIl" => ['nullable', 'integer'],
+        "vakaIlce" => ['nullable', 'integer'],
         "ekdsYontemGerekce" => ['nullable', 'string', 'in:10,11,12,13,20,21,30,31,32,33,34,35,99'],
         "doktorTescilNo" => ['nullable', 'string'],
         ];
