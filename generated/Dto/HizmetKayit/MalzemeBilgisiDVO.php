@@ -36,10 +36,16 @@ final class MalzemeBilgisiDVO
     public readonly ?string $paketHaric = null,
     /** E when a patient contribution exists, H when not (s.225) */
     public readonly ?string $katkiPayi = null,
-    /** VAT amount of the material (s.225) */
-    public readonly ?int $kdv = null,
     /** Special condition code, Tablo 5.1 OzelDurumVO (s.225) */
     public readonly ?string $ozelDurum = null,
+    /** VAT amount of the material (s.225). Guide correction - the table's required column says Evet; the field had been registered as optional. */
+    public readonly ?int $kdv = null,
+    /** Branch code of the material service (s.225) */
+    public readonly ?string $bransKodu = null,
+    /** Registration number of the doctor who performed the material service (s.225) */
+    public readonly ?string $drTescilNo = null,
+    /** Manufacturer identifier number of the material (s.225); the guide's required column prints "Hayir(01.09.2012 sonrasi islemlerde zorunlu)", so it is modelled as conditionally required. */
+    public readonly ?string $firmaTanimlayiciNo = null,
     /** Multiple special-condition codes (s.226) */
     public readonly array $cokluOzelDurum = [],
     /** Date the material was purchased (s.226) */
@@ -77,8 +83,11 @@ final class MalzemeBilgisiDVO
         isset($data["malzemeTuru"]) ? MalzemeTuru::tryFrom((string) $data["malzemeTuru"]) : null,
         isset($data["paketHaric"]) && is_scalar($data["paketHaric"]) ? (string) $data["paketHaric"] : null,
         isset($data["katkiPayi"]) && is_scalar($data["katkiPayi"]) ? (string) $data["katkiPayi"] : null,
-        isset($data["kdv"]) && is_numeric($data["kdv"]) ? (int) $data["kdv"] : null,
         isset($data["ozelDurum"]) && is_scalar($data["ozelDurum"]) ? (string) $data["ozelDurum"] : null,
+        isset($data["kdv"]) && is_numeric($data["kdv"]) ? (int) $data["kdv"] : null,
+        isset($data["bransKodu"]) && is_scalar($data["bransKodu"]) ? (string) $data["bransKodu"] : null,
+        isset($data["drTescilNo"]) && is_scalar($data["drTescilNo"]) ? (string) $data["drTescilNo"] : null,
+        isset($data["firmaTanimlayiciNo"]) && is_scalar($data["firmaTanimlayiciNo"]) ? (string) $data["firmaTanimlayiciNo"] : null,
         isset($data["cokluOzelDurum"]) && is_array($data["cokluOzelDurum"]) ? $data["cokluOzelDurum"] : [],
         isset($data["malzemeSatinAlisTarihi"]) && is_scalar($data["malzemeSatinAlisTarihi"]) ? (string) $data["malzemeSatinAlisTarihi"] : null,
         isset($data["donorId"]) && is_scalar($data["donorId"]) ? (string) $data["donorId"] : null,
@@ -107,8 +116,11 @@ final class MalzemeBilgisiDVO
         "malzemeTuru" => $this->malzemeTuru !== null ? $this->malzemeTuru->value : null,
         "paketHaric" => $this->paketHaric,
         "katkiPayi" => $this->katkiPayi,
-        "kdv" => $this->kdv,
         "ozelDurum" => $this->ozelDurum,
+        "kdv" => $this->kdv,
+        "bransKodu" => $this->bransKodu,
+        "drTescilNo" => $this->drTescilNo,
+        "firmaTanimlayiciNo" => $this->firmaTanimlayiciNo,
         "cokluOzelDurum" => $this->cokluOzelDurum,
         "malzemeSatinAlisTarihi" => $this->malzemeSatinAlisTarihi,
         "donorId" => $this->donorId,
