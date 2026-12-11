@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.7] — 2026-12-11
+
+### Changed
+
+- **Synced package + pinned bundle updated to spec v0.13.0**: one new DTO
+  class (`EKDSBelgeGerekenTakipDVO`, guide Tablo 4.1.22.c — the row behind
+  the `ekdsBelgeGerekenTakipSorgu` response: thirteen guide-verbatim
+  columns with a per-row result pair); the validation bundle now carries
+  222 DVOs; BundleLoader pins track v0.13.0.
+
+### Added
+
+- **EKDS row tests** (works with sandbox v0.8.0): the row DTO's
+  `fromArray`/`toArray` round trip over the guide's columns, and an e2e
+  check that the sandbox's document-required row parses into the response
+  and row DTOs with exactly the registered columns.
+
 ## [0.8.6] — 2026-11-28
 
 ### Added
