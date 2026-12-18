@@ -26,7 +26,7 @@ final class AnalikRaporDVO
     public readonly ?string $bitisTarihi = null,
     /** Fit-to-work or control state; mandatory when there was hospitalization (s.260). */
     public readonly ?CalismaDurumu $raporDurumu = null,
-    /** Return-to-work or control date, "dd.mm.yyyy" (s.260). */
+    /** Return-to-work or control date, "dd.mm.yyyy" (s.259). The guide marks it "hayır" and makes it mandatory only while the hospital stay continues (yatisDevam H). */
     public readonly ?string $isKontTarihi = null,
     /** Hospital admission date, "dd.mm.yyyy"; mandatory when yatisDevam = 2 (s.260). */
     public readonly ?string $hastaneYatisTarihi = null,

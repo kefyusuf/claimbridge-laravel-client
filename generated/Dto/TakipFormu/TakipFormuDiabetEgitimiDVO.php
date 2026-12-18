@@ -16,8 +16,8 @@ final class TakipFormuDiabetEgitimiDVO
     public function __construct(
     /** Individual DM education count (s.319). */
     public readonly ?int $bireyselEgitimSayisi = null,
-    /** Group DM education count (s.319). */
-    public readonly ?int $grupEgitimSayisi = null,
+    /** Group DM education count (s.319). The guide prints the parameter as "grupEgitimiSayisi"; the registry had dropped an "i" until the attribute audit (v0.17.0). */
+    public readonly ?int $grupEgitimiSayisi = null,
     /** E/H (s.319). */
     public readonly ?EvetHayir $dmEgitimiAlmisMi = null,
     ) {}
@@ -27,7 +27,7 @@ final class TakipFormuDiabetEgitimiDVO
     {
         return new self(
         isset($data["bireyselEgitimSayisi"]) && is_numeric($data["bireyselEgitimSayisi"]) ? (int) $data["bireyselEgitimSayisi"] : null,
-        isset($data["grupEgitimSayisi"]) && is_numeric($data["grupEgitimSayisi"]) ? (int) $data["grupEgitimSayisi"] : null,
+        isset($data["grupEgitimiSayisi"]) && is_numeric($data["grupEgitimiSayisi"]) ? (int) $data["grupEgitimiSayisi"] : null,
         isset($data["dmEgitimiAlmisMi"]) ? EvetHayir::tryFrom((string) $data["dmEgitimiAlmisMi"]) : null,
         );
     }
@@ -37,7 +37,7 @@ final class TakipFormuDiabetEgitimiDVO
     {
         return [
         "bireyselEgitimSayisi" => $this->bireyselEgitimSayisi,
-        "grupEgitimSayisi" => $this->grupEgitimSayisi,
+        "grupEgitimiSayisi" => $this->grupEgitimiSayisi,
         "dmEgitimiAlmisMi" => $this->dmEgitimiAlmisMi !== null ? $this->dmEgitimiAlmisMi->value : null,
         ];
     }

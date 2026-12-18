@@ -13,7 +13,7 @@ namespace ClaimBridge\Medula\Dto\HastaKabul;
 final class BKDSDogrulamaKisiSorguCevapDVO
 {
     public function __construct(
-    /** Verification records (BKDSDogrulamaDetayDVO[], Tablo 4.1.21.c), expanded as a registry entity (s.186) */
+    /** Verification records (BKDSDogrulamaDetayDVO[], Tablo 4.1.21.c), expanded as a registry entity (s.186). Guide prints this name as "BKDSDogrulamaDetayDVO" (the type, in capitals, in the name column); the registry keeps its camelCase family. */
     public readonly array $bkdsDogrulamaDetayDVO = [],
     /** Result code; 0000 means success (s.186) */
     public readonly ?string $sonucKodu = null,

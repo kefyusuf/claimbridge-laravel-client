@@ -34,7 +34,7 @@ final class IsgoremezlikRaporDVO
     public readonly ?string $teshis = null,
     /** Branch opinion (s.255). */
     public readonly ?string $aciklama = null,
-    /** Health-board report date (s.255; parameter name row-wrapped in the guide). */
+    /** Health-board report date (s.255; parameter name row-wrapped in the guide). Guide prints this name as "SaglikKuruluRaporTarihi" (capital S, Tablo 4.4.1.c); the registry keeps the lowercase spelling. */
     public readonly ?string $saglikKuruluRaporTarihi = null,
     /** Alive/deceased selector (s.255). */
     public readonly ?OlumDurumu $olum = null,

@@ -75,7 +75,7 @@ final class TakipDVO
     public readonly ?string $kurumSevkTalepNo = null,
     /** Referral date printed on the "e-MALULIYET SEVK FORMU" issued by the provincial directorate / social security centre (s.167); the table prints String without a length */
     public readonly ?string $maluliyetSevkTarihi = null,
-    /** EKDS verification method justification codes; Integer[] in the guide, modeled as an array of ekds-yontem-gerekce codes (s.167, changelog s.13). */
+    /** EKDS verification method justification codes (s.167, changelog s.13). The guide prints the column as Integer[] - a list of codes - while this registry carries one ekds-yontem-gerekce code: an array cannot bind an enum, so the cardinality stays open until a WSDL settles it. */
     public readonly ?EkdsYontemGerekce $ekdsYontemGerekce = null,
     ) {}
 

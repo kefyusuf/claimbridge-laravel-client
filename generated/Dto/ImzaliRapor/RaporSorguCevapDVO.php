@@ -17,9 +17,9 @@ final class RaporSorguCevapDVO
     public readonly ?string $sonucKodu = null,
     /** Result description (s.340). */
     public readonly ?string $sonucMesaji = null,
-    /** Warning message (s.340). */
+    /** Warning message (s.340). Tablo 4.9.5.b marks the column Evet; the guide leaves the Gerekli cell blank for this row in Tablo 4.9.6.b and 4.9.7.b - a blank is not a "Hayır", so the registry keeps the flag. */
     public readonly ?string $uyariMesaji = null,
-    /** Signed reports; item shape ImzaliRaporDVO (this registry) (s.340). */
+    /** Signed reports; item shape ImzaliRaporDVO (this registry) (s.340). Tablo 4.9.7.b marks the column Evet (s.343) - the only print of the table that flags it; Tablo 4.9.5.b and 4.9.6.b leave the cell blank. */
     public readonly array $raporBilgileri = [],
     ) {}
 

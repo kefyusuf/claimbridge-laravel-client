@@ -48,7 +48,7 @@ final class MaluliyetRaporDVO
     public readonly ?string $karar = null,
     /** Department opinions; item shape Tablo 4.9.1.d (MaluliyetBransGorusBilgisiDVO, this registry) (s.331). */
     public readonly array $bransGorusler = [],
-    /** Board members; item shape Tablo 4.9.1.f (ImzaliDoktorBilgisiDVO, this registry) (s.331). */
+    /** Board members; item shape Tablo 4.9.1.f (ImzaliDoktorBilgisiDVO, this registry) (s.331). Guide prints this name as "Üyeler" - the Turkish word itself, capital Ü; the registry carries the ASCII spelling, wire name to be confirmed against a WSDL. */
     public readonly array $uyeler = [],
     /** Physicians pending approval; item shape ImzaliDoktorBilgisiDVO (s.331). */
     public readonly array $onayBekleyenDoktorlar = [],

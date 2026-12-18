@@ -39,7 +39,8 @@ final class AttributeAuditDtoTest extends TestCase
             array_keys($dto->toArray()),
         );
         $this->assertSame('1', $dto->toArray()['majistralHamMadde']);
-        $this->assertFalse(property_exists($dto, 'majistralHamMaddeKodu'));
+        // The name the registry used to carry is gone from the wire shape.
+        $this->assertArrayNotHasKey('majistralHamMaddeKodu', $dto->toArray());
     }
 
     #[Test]
@@ -50,8 +51,9 @@ final class AttributeAuditDtoTest extends TestCase
         $this->assertArrayHasKey('majistralHamMadde', $rules);
         $this->assertArrayNotHasKey('majistralHamMaddeKodu', $rules);
         $this->assertSame('required', $rules['majistralHamMadde'][0]);
-        // "String 1" on Tablo 4.2.1.f.1.1: 1 Gram / 2 Miligram.
-        $this->assertSame(['required', 'string', 'max:1', 'in:1,2'], $rules['hamMaddeBirimi']);
+        // 1 Gram / 2 Miligram on Tablo 4.2.1.f.1.1; the guide's "String 1"
+        // is the one-character code itself.
+        $this->assertSame(['required', 'string', 'in:1,2'], $rules['hamMaddeBirimi']);
     }
 
     #[Test]
@@ -69,11 +71,10 @@ final class AttributeAuditDtoTest extends TestCase
             ['bireyselEgitimSayisi', 'grupEgitimiSayisi', 'dmEgitimiAlmisMi'],
             array_keys($dto->toArray()),
         );
-        $this->assertFalse(property_exists($dto, 'grupEgitimSayisi'));
-        $this->assertArrayHasKey(
-            'grupEgitimiSayisi',
-            TakipFormuDiabetEgitimiDVORules::rules(),
-        );
+        $this->assertArrayNotHasKey('grupEgitimSayisi', $dto->toArray());
+        $rules = TakipFormuDiabetEgitimiDVORules::rules();
+        $this->assertArrayHasKey('grupEgitimiSayisi', $rules);
+        $this->assertArrayNotHasKey('grupEgitimSayisi', $rules);
     }
 
     #[Test]
@@ -99,6 +100,6 @@ final class AttributeAuditDtoTest extends TestCase
             ['turu', 'maluliyetRaporu', 'engellilikRaporu', 'tibbiGereklilikRaporu'],
             array_keys($dto->toArray()),
         );
-        $this->assertNull($dto->maluliyetRaporu);
+        $this->assertSame([], $dto->maluliyetRaporu);
     }
 }

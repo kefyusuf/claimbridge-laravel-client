@@ -45,7 +45,7 @@ final class RaporDVO
     public readonly array $ilacTeshisler = [],
     /** GSS-generated tracking number from the admission; filled when TakipNoileRaporBilgisiKaydet is used (s.265). */
     public readonly ?string $takipNo = null,
-    /** Clinical diagnosis (s.265; parameter name row-wrapped in the guide). */
+    /** Clinical diagnosis (s.265; parameter name row-wrapped in the guide). Guide prints this name as "klinikTanı" with a dotless ı (Tablo 4.4.1.k); the registry carries the ASCII spelling. */
     public readonly ?string $klinikTani = null,
     /** Special-case code; 0 when none. 1 = surgery/botulinum for mobility, 2-3 = 3713-law disability categories (s.265). Full catalogue in Tablo 5.1 OzelDurumVO per the changelog. */
     public readonly ?int $ozelDurum = null,

@@ -13,7 +13,7 @@ namespace ClaimBridge\Medula\Dto\HastaKabul;
 final class ProvizyonCevapDVO
 {
     public function __construct(
-    /** Result code; 0000 means success, any other value is an error. */
+    /** Result code; 0000 means success, any other value is an error. The guide prints the length 4 (Tablo 4.1.1.b, s.161). */
     public readonly ?string $sonucKodu = null,
     /** Human-readable result message accompanying the result code. */
     public readonly ?string $sonucMesaji = null,

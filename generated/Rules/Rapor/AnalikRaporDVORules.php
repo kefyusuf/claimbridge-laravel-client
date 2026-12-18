@@ -22,7 +22,8 @@ final class AnalikRaporDVORules
         "baslangicTarihi" => ['nullable', 'string', 'max:10'],
         "bitisTarihi" => ['nullable', 'string', 'max:10'],
         "raporDurumu" => ['nullable', 'string', 'in:1,2'],
-        "isKontTarihi" => ['required', 'string', 'max:10'],
+        // conditional: yatisDevam is H - the hospital stay continues
+        "isKontTarihi" => ['nullable', 'string', 'max:10'],
         "hastaneYatisTarihi" => ['nullable', 'string', 'max:10'],
         "hastaneCikisTarihi" => ['nullable', 'string', 'max:10'],
         "bebekDogumTarihi" => ['required', 'string', 'max:10'],
