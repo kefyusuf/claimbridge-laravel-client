@@ -17,12 +17,8 @@ final class FaturaIptalCevapDVO
     public readonly ?string $sonucKodu = null,
     /** Result explanation (s.243). */
     public readonly ?string $sonucMesaji = null,
-    /** Error code for invoices that could not be cancelled (s.244). */
-    public readonly ?string $hataKodu = null,
-    /** Error explanation for invoices that could not be cancelled (s.244). */
-    public readonly ?string $hataMesaji = null,
-    /** Delivery number of the invoice that could not be cancelled due to the error (s.244). */
-    public readonly ?string $faturaTeslimNo = null,
+    /** The delivery numbers of the invoices that could not be cancelled, FaturaIptalHataliKayitDVO rows (Tablo 4.3.2.c, s.243-244). */
+    public readonly array $hataliKayitlar = [],
     ) {}
 
     /** @param array<string, mixed> $data */
@@ -31,9 +27,7 @@ final class FaturaIptalCevapDVO
         return new self(
         isset($data["sonucKodu"]) && is_scalar($data["sonucKodu"]) ? (string) $data["sonucKodu"] : null,
         isset($data["sonucMesaji"]) && is_scalar($data["sonucMesaji"]) ? (string) $data["sonucMesaji"] : null,
-        isset($data["hataKodu"]) && is_scalar($data["hataKodu"]) ? (string) $data["hataKodu"] : null,
-        isset($data["hataMesaji"]) && is_scalar($data["hataMesaji"]) ? (string) $data["hataMesaji"] : null,
-        isset($data["faturaTeslimNo"]) && is_scalar($data["faturaTeslimNo"]) ? (string) $data["faturaTeslimNo"] : null,
+        isset($data["hataliKayitlar"]) && is_array($data["hataliKayitlar"]) ? $data["hataliKayitlar"] : [],
         );
     }
 
@@ -43,9 +37,7 @@ final class FaturaIptalCevapDVO
         return [
         "sonucKodu" => $this->sonucKodu,
         "sonucMesaji" => $this->sonucMesaji,
-        "hataKodu" => $this->hataKodu,
-        "hataMesaji" => $this->hataMesaji,
-        "faturaTeslimNo" => $this->faturaTeslimNo,
+        "hataliKayitlar" => $this->hataliKayitlar,
         ];
     }
 }

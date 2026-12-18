@@ -7,6 +7,9 @@ namespace ClaimBridge\Medula\Tests\Integration;
 use ClaimBridge\Medula\Client\ClaimSession;
 use ClaimBridge\Medula\Client\MedulaClient;
 use ClaimBridge\Medula\Dto\FaturaKayit\FaturaCevapDVO;
+use ClaimBridge\Medula\Dto\FaturaKayit\FaturaDetayDVO;
+use ClaimBridge\Medula\Dto\FaturaKayit\FaturaIptalCevapDVO;
+use ClaimBridge\Medula\Dto\FaturaKayit\FaturaIptalHataliKayitDVO;
 use ClaimBridge\Medula\Dto\HastaKabul\EKDSBelgeGerekenTakipCevapDVO;
 use ClaimBridge\Medula\Dto\HastaKabul\EKDSBelgeGerekenTakipDVO;
 use ClaimBridge\Medula\Dto\HastaKabul\HastaBilgileriDVO;
@@ -182,6 +185,10 @@ final class OutputDtoTest extends TestCase
             'takipNo' => $takipNo,
             'hastaBasvuruNo' => $session->identifiers()['hastaBasvuruNo'] ?? '',
             'tanilar' => [['taniKodu' => 'J06.9', 'taniTipi' => '1']],
+            'ilacBilgileri' => [
+                ['hizmetSunucuRefNo' => 'SYNTHETIC_REF_001', 'barkod' => '8699546010016'],
+                ['hizmetSunucuRefNo' => 'SYNTHETIC_REF_002', 'barkod' => '8699546020013'],
+            ],
             'ktsHbysKodu' => 'SYNTHETIC_HBYS_001',
         ]);
         $this->assertSame('0000', $hizmet->sonucKodu);
@@ -193,6 +200,7 @@ final class OutputDtoTest extends TestCase
             'hizmetDetaylari' => [],
             'trafikKazasiOdemeYuzdesi' => 0,
             'ilaveUcret' => 0,
+            'ktsHbysKodu' => 'SYNTHETIC_HBYS_001',
             'muvafakatVar' => 'E',
         ]);
 
@@ -200,6 +208,46 @@ final class OutputDtoTest extends TestCase
 
         $this->assertSame('0000', $dto->sonucKodu);
         $this->assertNotEmpty($dto->faturaTeslimNo);
+        // Sandbox v0.8.3 / spec v0.16.0: the completed invoice response
+        // carries one FaturaDetayDVO row per takip, with the registered
+        // service lines as IslemDetayDVO rows (Tablo 4.3.1.e/f).
+        $this->assertSame([], $dto->hataliKayitlar);
+        $this->assertSame('SYNTHETIC_FATURA_REF_E2E', $dto->faturaRefNo);
+        $rawRow = $dto->faturaDetaylari[0] ?? null;
+        $this->assertIsArray($rawRow);
+        /** @var array<string, mixed> $rawRow */
+        $row = FaturaDetayDVO::fromArray($rawRow);
+        $this->assertSame($takipNo, $row->takipNo);
+        $this->assertCount(2, $row->islemDetaylari);
+    }
+
+    #[Test]
+    public function cancellation_error_parses_into_row_dtos(): void
+    {
+        $session = $this->session();
+
+        // Sandbox v0.8.3: a cancellation whose invoices do not exist returns
+        // one FaturaIptalHataliKayitDVO row per requested delivery number
+        // (Tablo 4.3.2.b/c).
+        $result = $session->call('medula.hastane.fatura-kayit.fatura-iptal', [
+            'saglikTesisKodu' => 1,
+            'faturaTeslimNo' => [
+                'SYNTHETIC_FATURATESLIMNO_000001',
+                'SYNTHETIC_FATURATESLIMNO_000002',
+            ],
+            'ktsHbysKodu' => 'SYNTHETIC_HBYS_001',
+        ]);
+
+        $dto = FaturaIptalCevapDVO::fromArray($result->raw());
+
+        $this->assertSame('SANDBOX_1001', $dto->sonucKodu);
+        $this->assertCount(2, $dto->hataliKayitlar);
+        $rawRow = $dto->hataliKayitlar[0] ?? null;
+        $this->assertIsArray($rawRow);
+        /** @var array<string, mixed> $rawRow */
+        $row = FaturaIptalHataliKayitDVO::fromArray($rawRow);
+        $this->assertSame('SANDBOX_1001', $row->hataKodu);
+        $this->assertSame('SYNTHETIC_FATURATESLIMNO_000001', $row->faturaTeslimNo);
     }
 
     #[Test]

@@ -162,6 +162,7 @@ final class MedulaClientTest extends TestCase
             'hizmetDetaylari' => [],
             'trafikKazasiOdemeYuzdesi' => 0,
             'ilaveUcret' => 0,
+            'ktsHbysKodu' => 'SYNTHETIC_HBYS_001',
             'muvafakatVar' => 'E',
         ];
     }
