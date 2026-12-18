@@ -5,6 +5,45 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.10] — 2026-12-18
+
+### Changed
+
+- **Synced package + pinned bundle updated to spec v0.16.0** (the invoice
+  contract completed). `FaturaGirisDVO` gained the five green-card referral
+  columns (`yesilKartSevkEdilenBransKodu`, `…TesisKodu`, `…TesisAdi`,
+  `…TakipTipi`, `…Aciklama`); `FaturaCevapDVO` gained `hastaBasvuruNo`,
+  `faturaRefNo`, `hataliKayitlar` and `faturaDetaylari`. BundleLoader pins
+  track v0.16.0 (227 DVOs).
+- **`FaturaGirisDVORules` follows the guide (Tablo 4.3.1.a, s.240):**
+  `ktsHbysKodu` is now `required` and `muvafakatVar` is `nullable` (it was
+  `required` with `max:1`). The consent flag is mandatory only for
+  uncontracted institutions — enforce that in your own request layer.
+  `hastaTelefon` carries `max:10`, `hastaAdres` `max:100`.
+- **`FaturaIptalCevapDVO` is the guide's three columns** (`sonucKodu`,
+  `sonucMesaji`, `hataliKayitlar`). The properties `hataKodu`,
+  `hataMesaji` and `faturaTeslimNo` were removed from it — they are columns
+  of the row table and now live on `FaturaIptalHataliKayitDVO` rows.
+- **Note:** recovered columns are inserted in guide order, so positional
+  constructor arguments of `FaturaGirisDVO` and `FaturaCevapDVO` shift —
+  use named arguments or `fromArray()`.
+
+### Added
+
+- DTO classes `FaturaHataDVO`, `FaturaDetayDVO` and
+  `FaturaIptalHataliKayitDVO` (the three invoice row DVOs).
+- **Fatura contract tests** (works with sandbox v0.8.3): the
+  sixteen-column input, the corrected rule class, the invoice response with
+  its detail row and operation lines, the cancellation response with its
+  error rows, and two e2e checks — a saved invoice with two registered
+  service lines, and a cancellation whose invoices do not exist.
+
+### Removed
+
+- The generated class `FaturaHizmetDetayDVO`: a v0.1 placeholder with no
+  table in guide edition 3.1.1. The invoice's service lines are
+  `HizmetDetayDVO` (`FaturaGirisDVO::hizmetDetaylari`).
+
 ## [0.8.9] — 2026-12-11
 
 ### Changed
