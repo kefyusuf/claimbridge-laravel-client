@@ -13,7 +13,7 @@ namespace ClaimBridge\Medula\Dto\HastaKabul;
 final class EKDSBelgeGerekenTakipCevapDVO
 {
     public function __construct(
-    /** Admissions that require an EKDS (Elektronik Kimlik Doğrulanma Sistemi, s.14) document, as EKDSBelgeGerekenTakipDVO rows (Tablo 4.1.22.c, s.188). The guide prints this response table with the caption "Tablo – 4.1.23.b" (s.186) - a caption typo for 4.1.22.b. */
+    /** Admissions that require an EKDS (Elektronik Kimlik Doğrulanma Sistemi, s.14) document, as EKDSBelgeGerekenTakipDVO rows (Tablo 4.1.22.c, s.188). The guide prints this response table with the caption "Tablo – 4.1.23.b" (s.186) - a caption typo for 4.1.22.b. Guide prints this name as "EKDSBelgeGerekenTakipDVO" (the type, in capitals, in the name column); the registry keeps its camelCase family. */
     public readonly array $ekdsBelgeGerekenTakipDVO = [],
     /** Result code; 0000 means success (s.187) */
     public readonly ?string $sonucKodu = null,

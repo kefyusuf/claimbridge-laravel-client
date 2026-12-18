@@ -20,7 +20,7 @@ final class TakipFormuDiabetEgitimiDVORules
     {
         return [
         "bireyselEgitimSayisi" => ['required', 'integer'],
-        "grupEgitimSayisi" => ['required', 'integer'],
+        "grupEgitimiSayisi" => ['required', 'integer'],
         "dmEgitimiAlmisMi" => ['required', 'string', 'in:E,H'],
         ];
     }

@@ -40,7 +40,7 @@ final class HizmetDVO
     public readonly array $kanBilgileri = [],
     /** Tracking number of the read services (s.238). */
     public readonly ?string $takipNo = null,
-    /** Payment-inquiry state of the registered services (s.238); codes 0-6 and X. */
+    /** Payment-inquiry state of the registered services (s.238); codes 0-6 and X. The guide prints no length for the column (N/A, Tablo 4.2.2.c). */
     public readonly ?OdemeSorguDurum $odemeSorguDurum = null,
     /** Triage declaration taking S/K/Y values (s.238). */
     public readonly ?string $triajBeyani = null,

@@ -40,7 +40,7 @@ final class IsgoremezlikRaporEkDVO
     public readonly array $raporBilgisiDVO = [],
     /** Physicians; item shape Tablo 4.4.1.t (DoktorBilgisiDVO, this registry) (s.277). */
     public readonly array $doktorlar = [],
-    /** Diagnoses; item shape Tablo 4.4.1.u (TaniBilgisiDVO, hizmet-kayit group); parameter name capitalized (Tanilar) in the guide (s.277). */
+    /** Diagnoses; item shape Tablo 4.4.1.u (TaniBilgisiDVO, hizmet-kayit group) (s.277). Guide prints this name as "Tanilar" (capital T); the registry keeps the lowercase spelling. */
     public readonly array $tanilar = [],
     /** Health facility code of the caller (s.277). */
     public readonly ?int $kullaniciTesisKodu = null,

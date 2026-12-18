@@ -72,7 +72,7 @@ final class ProvizyonGirisDVO
     public readonly ?int $vakaIl = null,
     /** District of the case as a Mernis district code, sent for traffic accident, forensic case and work accident provisions (s.160) */
     public readonly ?int $vakaIlce = null,
-    /** EKDS verification method justification codes; Integer[] in the guide, modeled as an array of ekds-yontem-gerekce codes (s.167, changelog s.13). */
+    /** EKDS verification method justification codes (s.160, changelog s.13). The guide prints the column as Integer[] - a list of codes - while this registry carries one ekds-yontem-gerekce code: an array cannot bind an enum, so the cardinality stays open until a WSDL settles it. */
     public readonly ?EkdsYontemGerekce $ekdsYontemGerekce = null,
     /** Registration number of the admitting doctor. Verification finding - this field does not appear in Tablo 4.1.1.a; kept for PRD 13.4 compatibility and slated for removal in 0.2.0. @deprecated. */
     public readonly ?string $doktorTescilNo = null,

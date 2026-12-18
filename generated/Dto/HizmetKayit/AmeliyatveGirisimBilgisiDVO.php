@@ -35,7 +35,7 @@ final class AmeliyatveGirisimBilgisiDVO
     public readonly ?string $sagSol = null,
     /** SUT-defined operation code (s.191). */
     public readonly ?string $sutKodu = null,
-    /** Euroscore risk code (s.191); codes 0-3 in the euroscore registry enum. */
+    /** Euroscore risk code (s.191); codes 0-3 in the euroscore registry enum. Guide prints this name as "Euroscore" (capital E, Tablo 4.2.1.c); the registry keeps the lowercase spelling. */
     public readonly ?Euroscore $euroscore = null,
     /** Special condition code; see guide Tablo 5.1 OzelDurumVO (s.192). */
     public readonly ?string $ozelDurum = null,

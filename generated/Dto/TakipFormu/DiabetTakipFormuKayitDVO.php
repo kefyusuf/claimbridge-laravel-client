@@ -99,7 +99,7 @@ final class DiabetTakipFormuKayitDVO
     public readonly ?VarYokBilinmiyor $mikroalbuminuri = null,
     /** Seven-value eye-examination state (s.313). */
     public readonly ?GozMuayenesi $gozMuayenesi = null,
-    /** V/Y/B (s.313). */
+    /** V/Y/B (s.313). Guide prints this name as "periferikSensoryalNöropati" with an ö (Tablo 4.6.1.c); the registry carries the ASCII spelling. */
     public readonly ?VarYokBilinmiyor $periferikSensoryalNoropati = null,
     /** V/Y/B; the guide's required column is empty in the extraction (s.314). */
     public readonly ?VarYokBilinmiyor $koronerArterH = null,
@@ -111,7 +111,7 @@ final class DiabetTakipFormuKayitDVO
     public readonly ?AkutKomplikasyon $akutKomplikasyon = null,
     /** Hospitalization day count of the visit (s.314). */
     public readonly ?int $yatisGun = null,
-    /** Pump presence; the guide's parameter name carries the Turkish capital İ (İnsulinPompasi) — preserved verbatim (s.314). */
+    /** Pump presence (s.314). Guide prints this name as "İnsulinPompasi" with a capital İ (Tablo 4.6.1.c); the registry carries the ASCII camelCase spelling. */
     public readonly ?VarYokBilinmiyor $insulinPompasi = null,
     /** Pump start date, "dd.mm.yyyy"; filled when a pump exists (s.314). */
     public readonly ?string $insulinPompasiVerTarihi = null,

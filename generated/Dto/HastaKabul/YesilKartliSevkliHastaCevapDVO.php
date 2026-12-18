@@ -13,9 +13,9 @@ namespace ClaimBridge\Medula\Dto\HastaKabul;
 final class YesilKartliSevkliHastaCevapDVO
 {
     public function __construct(
-    /** Green-card patient referral rows as YesilKartliHastaSevkBilgileriDVO (Tablo 4.1.12.c, s.176) */
+    /** Green-card patient referral rows as YesilKartliHastaSevkBilgileriDVO (Tablo 4.1.12.c, s.176). Tablo 4.1.12.b prints no parameter name for this column: its name cell carries the type with its brackets ("YesilKartliHastaSevkBilgileriDVO[]Bkz. Tablo 4.1.11.c") and its type cell says String - the brackets and the reference decide. Guide prints this name as "YesilKartliHastaSevkBilgileriDVO" (capital Y); the registry keeps its lowercase yesilKart family. */
     public readonly array $yesilKartliHastaSevkBilgileriDVO = [],
-    /** Patient information (HastaBilgileriDVO, Tablo 4.1.1.c, s.176) */
+    /** Patient information (HastaBilgileriDVO, Tablo 4.1.1.c, s.176). Tablo 4.1.12.b prints no parameter name for this column: its name cell carries the type ("HastaBilgileriDVO Bkz. Tablo 4.1.1.c") and its type cell says String - the reference decides. Guide prints this name as "HastaBilgileriDVO" (capital H); the registry keeps its lowercase hastaBilgileri family. */
     public readonly array $hastaBilgileriDVO = [],
     /** Result code; 0000 means success, any other value is an error (s.176) */
     public readonly ?string $sonucKodu = null,

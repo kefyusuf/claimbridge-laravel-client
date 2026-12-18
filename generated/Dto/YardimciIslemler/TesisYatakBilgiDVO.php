@@ -22,7 +22,7 @@ final class TesisYatakBilgiDVO
     public readonly ?YatakTuru $turu = null,
     /** Registration state (s.300). */
     public readonly ?TescilTuru $tescilTuru = null,
-    /** Intensive-care level (s.301). */
+    /** Intensive-care level (s.301). Guide prints this name as "Seviye" (capital S, Tablo 4.5.13.c); the registry keeps the lowercase spelling. */
     public readonly ?YatakSeviyesi $seviye = null,
     /** Validity start date (s.301). */
     public readonly ?string $gecerlilikBaslangicTarihi = null,

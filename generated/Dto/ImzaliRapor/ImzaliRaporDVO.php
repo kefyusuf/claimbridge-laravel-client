@@ -14,13 +14,13 @@ use ClaimBridge\Medula\Enum\ImzaliRaporTuru;
 final class ImzaliRaporDVO
 {
     public function __construct(
-    /** Six-value report type list (s.340). */
+    /** Six-value report type list (s.340). The guide leaves the Gerekli cell blank for this row in all five prints of the table (Tablo 4.9.5.b.1-4.9.9.b.1); the registry keeps it required - the type is what selects the report object that applies. */
     public readonly ?ImzaliRaporTuru $turu = null,
-    /** Populated per report type; shape Tablo 4.9.1.c (MaluliyetRaporDVO) — §4.9 composite, deferred to G45c-b. */
+    /** Disability report object; shape Tablo 4.9.1.c (MaluliyetRaporDVO, this registry). Tablo 4.9.7.c marks the column Evet (s.343) - the only print of the table that flags it; the others leave the cell blank. In practice the object is filled for the report types that carry one. */
     public readonly array $maluliyetRaporu = [],
-    /** Populated per report type; shape Tablo 4.9.1.g (EngellilikRaporDVO) — §4.9 composite, deferred to G45c-b. */
+    /** Disability (engellilik) report object; shape Tablo 4.9.1.g (EngellilikRaporDVO, this registry). Tablo 4.9.7.c marks the column Evet (s.343) - the only print of the table that flags it; the others leave the cell blank. In practice the object is filled for the report types that carry one. */
     public readonly array $engellilikRaporu = [],
-    /** Populated per report type; shape Tablo 4.9.1.j (TibbiGereklilikRaporDVO) — §4.9 composite, deferred to G45c-b. */
+    /** Medical-necessity report object; shape Tablo 4.9.1.j (TibbiGereklilikRaporDVO, this registry). The guide leaves the Gerekli cell blank for this row in every print of the table. */
     public readonly array $tibbiGereklilikRaporu = [],
     ) {}
 
