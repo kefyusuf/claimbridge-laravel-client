@@ -69,17 +69,32 @@ final class PayloadValidatorTest extends TestCase
     }
 
     #[Test]
-    public function validates_fatura_required_fields_including_muvafakat_var(): void
+    public function validates_fatura_required_fields_including_kts_hbys_kodu(): void
     {
+        // Spec v0.16.0: the guide marks the KTS code "Evet" on Tablo 4.3.1.a
+        // (s.240); it had been registered optional.
         $payload = $this->faturaPayload();
-        unset($payload['muvafakatVar']);
+        unset($payload['ktsHbysKodu']);
 
         try {
             $this->validator->validate('medula.hastane.fatura-kayit.fatura-kayit', $payload);
             $this->fail('expected PayloadValidationException');
         } catch (PayloadValidationException $e) {
-            $this->assertSame('muvafakatVar', $e->missingFieldPath);
+            $this->assertSame('ktsHbysKodu', $e->missingFieldPath);
         }
+    }
+
+    #[Test]
+    public function accepts_fatura_without_the_optional_consent_flag(): void
+    {
+        // Spec v0.16.0: muvafakatVar is "Hayir" on Tablo 4.3.1.a and
+        // mandatory only for uncontracted institutions.
+        $payload = $this->faturaPayload();
+        unset($payload['muvafakatVar']);
+
+        $this->validator->validate('medula.hastane.fatura-kayit.fatura-kayit', $payload);
+
+        $this->addToAssertionCount(1); // no exception thrown
     }
 
     #[Test]
@@ -126,6 +141,7 @@ final class PayloadValidatorTest extends TestCase
             'hizmetDetaylari' => [],
             'trafikKazasiOdemeYuzdesi' => 0,
             'ilaveUcret' => 0,
+            'ktsHbysKodu' => 'SYNTHETIC_HBYS_001',
             'muvafakatVar' => 'E',
         ];
     }
