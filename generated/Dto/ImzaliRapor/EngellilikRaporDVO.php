@@ -10,7 +10,7 @@ use ClaimBridge\Medula\Enum\MuracaatNedeni;
 use ClaimBridge\Medula\Enum\MuracaatTuru;
 
 /**
- * EngellilikRaporDVO — guideVersion 3.1.1, page 330 (4.6.1 raporKaydet Metodu).
+ * EngellilikRaporDVO — guideVersion 3.1.1, page 333 (Tablo 4.9.1.g - EngellilikRaporDVO (ilk kisim)).
  *
  * @deprecated Generated artifact — do not edit by hand.
  */
@@ -27,6 +27,12 @@ final class EngellilikRaporDVO
     public readonly ?int $tesisKodu = null,
     /** Tracking number (s.333). */
     public readonly ?string $takipNo = null,
+    /** Application (muracaat) date, dd.MM.yyyy (s.333). */
+    public readonly ?string $muracaatTarihi = null,
+    /** Report date, dd.MM.yyyy (s.333). */
+    public readonly ?string $raporTarihi = null,
+    /** Report end date, dd.MM.yyyy (s.333). */
+    public readonly ?string $raporBitisTarihi = null,
     /** Report number (s.334). */
     public readonly ?string $raporNo = null,
     /** Institution or personal application (s.334). */
@@ -82,6 +88,9 @@ final class EngellilikRaporDVO
         isset($data["fotograf"]) && is_array($data["fotograf"]) ? $data["fotograf"] : [],
         isset($data["tesisKodu"]) && is_numeric($data["tesisKodu"]) ? (int) $data["tesisKodu"] : null,
         isset($data["takipNo"]) && is_scalar($data["takipNo"]) ? (string) $data["takipNo"] : null,
+        isset($data["muracaatTarihi"]) && is_scalar($data["muracaatTarihi"]) ? (string) $data["muracaatTarihi"] : null,
+        isset($data["raporTarihi"]) && is_scalar($data["raporTarihi"]) ? (string) $data["raporTarihi"] : null,
+        isset($data["raporBitisTarihi"]) && is_scalar($data["raporBitisTarihi"]) ? (string) $data["raporBitisTarihi"] : null,
         isset($data["raporNo"]) && is_scalar($data["raporNo"]) ? (string) $data["raporNo"] : null,
         isset($data["muracaatTuru"]) ? MuracaatTuru::tryFrom((string) $data["muracaatTuru"]) : null,
         isset($data["muracaatNedeni"]) ? MuracaatNedeni::tryFrom((string) $data["muracaatNedeni"]) : null,
@@ -116,6 +125,9 @@ final class EngellilikRaporDVO
         "fotograf" => $this->fotograf,
         "tesisKodu" => $this->tesisKodu,
         "takipNo" => $this->takipNo,
+        "muracaatTarihi" => $this->muracaatTarihi,
+        "raporTarihi" => $this->raporTarihi,
+        "raporBitisTarihi" => $this->raporBitisTarihi,
         "raporNo" => $this->raporNo,
         "muracaatTuru" => $this->muracaatTuru !== null ? $this->muracaatTuru->value : null,
         "muracaatNedeni" => $this->muracaatNedeni !== null ? $this->muracaatNedeni->value : null,

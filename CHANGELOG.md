@@ -5,6 +5,30 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.13] — 2026-12-25
+
+### Changed
+
+- **Synced package + pinned bundle updated to spec v0.19.0** (the field
+  audit's candidate list is closed). `KemikIligiIslemDuzeltmeCevapDVO` now
+  carries its columns in the guide's order — `hastaTcNo`, `islemTarihi`,
+  `islemKodu`, `yeniIslemKodu`, `bildirimNo`, `sonucKodu`, `sonucMesaji`;
+  the result pair had stood third and fourth. BundleLoader pins track
+  v0.19.0 (227 DVOs).
+- **Note:** positional constructor arguments of
+  `KemikIligiIslemDuzeltmeCevapDVO` and `EngellilikRaporDVO` shift — use
+  named arguments or `fromArray()`.
+
+### Added
+
+- Recovered columns: `KemikIligiIslemDuzeltmeCevapDVO::$islemKodu` (the SUT
+  operation code being corrected, echoed by the response) and the three
+  dates of `EngellilikRaporDVO` — `$muracaatTarihi`, `$raporTarihi`,
+  `$raporBitisTarihi`. `EngellilikRaporDVORules` marks the dates
+  `required|date|max:10` (Tablo 4.9.1.g says Evet).
+- **Final-column tests** (2): the correction response and the disability
+  report through `fromArray`/`toArray` and the rule class.
+
 ## [0.8.12] — 2026-12-25
 
 ### Changed

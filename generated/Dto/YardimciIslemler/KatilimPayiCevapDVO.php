@@ -6,7 +6,7 @@ namespace ClaimBridge\Medula\Dto\YardimciIslemler;
 
 
 /**
- * KatilimPayiCevapDVO — guideVersion 3.1.1, page 290 (4.5 Yardimci Web Servis Metotlari).
+ * KatilimPayiCevapDVO — guideVersion 3.1.1, page 293 (Tablo 4.5.7.b - KatilimPayiCevapDVO (ilk kisim)).
  *
  * @deprecated Generated artifact — do not edit by hand.
  */
@@ -19,7 +19,7 @@ final class KatilimPayiCevapDVO
     public readonly ?string $sonucMesaji = null,
     /** Document reference number of the deducted document (s.294). */
     public readonly ?int $evrakRefNo = null,
-    /** Co-payment records; the guide uses the TYPE name as the PARAMETER name here — preserved verbatim; item shape Tablo 4.5.7.c (KatilimPayiDVO, this registry) (s.294). */
+    /** Co-payment records; the guide uses the TYPE name as the PARAMETER name here — preserved verbatim. The plain-language cell reads "Katılım Payı alınan işlemler array olarak gönderilir" — "islemler" is its wrapped tail, not a column — and the type cell prints String[] while the rows are Tablo 4.5.7.c (KatilimPayiDVO, this registry) (s.294). */
     public readonly array $KatilimPayiDVO = [],
     ) {}
 
