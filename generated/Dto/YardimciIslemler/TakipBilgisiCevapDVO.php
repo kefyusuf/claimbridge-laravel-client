@@ -19,9 +19,9 @@ final class TakipBilgisiCevapDVO
     public readonly ?string $sonucMesaji = null,
     /** Takips of the given document id; the guide's TYPE column says Integer while the name is TakipBilgisiListDVO[] — extraction artifact, the array-of-DVO reading is authoritative (s.295); item shape Tablo 4.5.8.c (TakipBilgisiListDVO, this registry). */
     public readonly array $takipBilgisiListDVO = [],
-    /** Document reference number (s.295). */
+    /** Document reference number (s.295). Tablo 4.5.8.b ends with two rows that repeat the first two rows of Tablo 4.5.8.a verbatim, required flag included, although a response table has no Gerekli column; kept as printed since v0.5.0 — whether the response echoes them awaits a production WSDL. */
     public readonly ?int $evrakRefNo = null,
-    /** Code of the calling facility (s.295). */
+    /** Code of the calling facility (s.295). Tablo 4.5.8.b ends with two rows that repeat the first two rows of Tablo 4.5.8.a verbatim, required flag included, although a response table has no Gerekli column; kept as printed since v0.5.0 — whether the response echoes them awaits a production WSDL. */
     public readonly ?int $saglikTesisKodu = null,
     ) {}
 

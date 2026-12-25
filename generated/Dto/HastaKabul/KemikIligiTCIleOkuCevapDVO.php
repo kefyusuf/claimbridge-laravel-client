@@ -13,7 +13,7 @@ namespace ClaimBridge\Medula\Dto\HastaKabul;
 final class KemikIligiTCIleOkuCevapDVO
 {
     public function __construct(
-    /** Bone-marrow admission records (KemikIligiOkuCevapDVO[], Tablo 4.1.19.b), expanded as a registry entity (s.184) */
+    /** Bone-marrow admission records (KemikIligiOkuCevapDVO[]), expanded as a registry entity (s.184). The guide says "Bkz. Tablo 4.1.19.b" — a slip: that table is the düzeltme response (KemikIligiIslemDuzeltmeCevapDVO); the item table is Tablo 4.1.18.b (s.182). */
     public readonly array $kemikIligiCevapDVO = [],
     /** Result code; 0000 means success (s.184) */
     public readonly ?string $sonucKodu = null,

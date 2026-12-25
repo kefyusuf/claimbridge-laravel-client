@@ -31,11 +31,15 @@ final class SyntheticOnlyFlagTest extends TestCase
             }
 
             foreach ($fields as $field) {
-                if (! is_array($field) || ($field['sensitive'] ?? false) !== true) {
+                if (! is_array($field)) {
+                    continue;
+                }
+                $name = $field['name'] ?? null;
+                if (! is_string($name) || ($field['sensitive'] ?? false) !== true) {
                     continue;
                 }
 
-                $key = $id.'.'.(string) ($field['name'] ?? '');
+                $key = $id.'.'.$name;
                 $sensitive[] = $key;
                 if (($field['syntheticOnlyRecommended'] ?? false) !== true) {
                     $notRecommended[] = $key;

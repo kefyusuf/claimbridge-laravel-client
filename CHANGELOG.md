@@ -5,6 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.14] — 2026-12-26
+
+### Changed
+
+- **Synced package + pinned bundle updated to spec v0.19.1** (every
+  sensitive field recommends synthetic-only values; the spec's validator
+  enforces the rule). No DTO property, type or rule changes: the package
+  keeps 227 DTO classes and 129 rule classes. The docblocks of
+  `KemikIligiTCIleOkuCevapDVO::$kemikIligiCevapDVO`,
+  `TakipBilgisiCevapDVO::$evrakRefNo` and `::$saglikTesisKodu` carry two
+  guide-slip notes from the spec. BundleLoader pins track v0.19.1
+  (227 DVOs).
+
+### Added
+
+- **Synthetic-only flag tests** (2): the pinned bundle recommends
+  synthetic-only values on all 67 `sensitive: true` fields, and the synced
+  DTOs carry the two annotations.
+
 ## [0.8.13] — 2026-12-25
 
 ### Changed
