@@ -30,6 +30,7 @@ final class HastaYatisBilgisiDVORules
         "ozelDurum" => ['nullable', 'string', 'max:1'],
         "aciklama" => ['nullable', 'string', 'max:1000'],
         "cokluOzelDurum" => ['nullable', 'array'],
+        "yatakKodu" => ['required', 'string', 'max:15'],
         ];
     }
 }

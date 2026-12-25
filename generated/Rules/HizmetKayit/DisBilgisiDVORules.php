@@ -39,7 +39,12 @@ final class DisBilgisiDVORules
         "solAltCeneAnomaliDis" => ['required', 'string', 'max:1'],
         "solUstCeneAnomaliDis" => ['required', 'string', 'max:1'],
         "sutKodu" => ['required', 'string', 'max:7'],
-        "ayniFarkliKesi" => ['nullable', 'string', 'max:1'],
+        "ayniFarkliKesi" => ['nullable', 'string', 'in:1,2,3,4,5'],
+        "ozelDurum" => ['nullable', 'string', 'max:1'],
+        // conditional: denture (dis protez) procedures with a commitment record, once the system goes live
+        "disTaahhutNo" => ['nullable', 'integer'],
+        "cokluOzelDurum" => ['nullable', 'array'],
+        "raporTakipNo" => ['nullable', 'string'],
         ];
     }
 }

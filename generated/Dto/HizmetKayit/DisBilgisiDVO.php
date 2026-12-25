@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace ClaimBridge\Medula\Dto\HizmetKayit;
 
+use ClaimBridge\Medula\Enum\AyniFarkliKesi;
 
 /**
  * DisBilgisiDVO — guideVersion 3.1.1, page 193 (Tablo 4.2.1.e - DisBilgisiDVO (ilk kisim)).
@@ -53,8 +54,16 @@ final class DisBilgisiDVO
     public readonly ?string $solUstCeneAnomaliDis = null,
     /** SUT-defined operation code (s.194) */
     public readonly ?string $sutKodu = null,
-    /** Incision/session relation; values diverge from the ameliyat table (cut in extraction, s.194) (s.194) */
-    public readonly ?string $ayniFarkliKesi = null,
+    /** Incision/session relation; codes 1-5 match the ayni-farkli-kesi enum (s.194) */
+    public readonly ?AyniFarkliKesi $ayniFarkliKesi = null,
+    /** Special condition code, Tablo 5.1 OzelDurumVO (s.194) */
+    public readonly ?string $ozelDurum = null,
+    /** Commitment (taahhut) number of a denture procedure (s.194). The guide marks the row "Hayır." and states the column becomes mandatory once the system goes live for denture procedures that have a commitment record. */
+    public readonly ?int $disTaahhutNo = null,
+    /** Multiple special-condition codes (s.194) */
+    public readonly array $cokluOzelDurum = [],
+    /** Report tracking number (s.195) */
+    public readonly ?string $raporTakipNo = null,
     ) {}
 
     /** @param array<string, mixed> $data */
@@ -81,7 +90,11 @@ final class DisBilgisiDVO
         isset($data["solAltCeneAnomaliDis"]) && is_scalar($data["solAltCeneAnomaliDis"]) ? (string) $data["solAltCeneAnomaliDis"] : null,
         isset($data["solUstCeneAnomaliDis"]) && is_scalar($data["solUstCeneAnomaliDis"]) ? (string) $data["solUstCeneAnomaliDis"] : null,
         isset($data["sutKodu"]) && is_scalar($data["sutKodu"]) ? (string) $data["sutKodu"] : null,
-        isset($data["ayniFarkliKesi"]) && is_scalar($data["ayniFarkliKesi"]) ? (string) $data["ayniFarkliKesi"] : null,
+        isset($data["ayniFarkliKesi"]) ? AyniFarkliKesi::tryFrom((string) $data["ayniFarkliKesi"]) : null,
+        isset($data["ozelDurum"]) && is_scalar($data["ozelDurum"]) ? (string) $data["ozelDurum"] : null,
+        isset($data["disTaahhutNo"]) && is_numeric($data["disTaahhutNo"]) ? (int) $data["disTaahhutNo"] : null,
+        isset($data["cokluOzelDurum"]) && is_array($data["cokluOzelDurum"]) ? $data["cokluOzelDurum"] : [],
+        isset($data["raporTakipNo"]) && is_scalar($data["raporTakipNo"]) ? (string) $data["raporTakipNo"] : null,
         );
     }
 
@@ -109,7 +122,11 @@ final class DisBilgisiDVO
         "solAltCeneAnomaliDis" => $this->solAltCeneAnomaliDis,
         "solUstCeneAnomaliDis" => $this->solUstCeneAnomaliDis,
         "sutKodu" => $this->sutKodu,
-        "ayniFarkliKesi" => $this->ayniFarkliKesi,
+        "ayniFarkliKesi" => $this->ayniFarkliKesi !== null ? $this->ayniFarkliKesi->value : null,
+        "ozelDurum" => $this->ozelDurum,
+        "disTaahhutNo" => $this->disTaahhutNo,
+        "cokluOzelDurum" => $this->cokluOzelDurum,
+        "raporTakipNo" => $this->raporTakipNo,
         ];
     }
 }
