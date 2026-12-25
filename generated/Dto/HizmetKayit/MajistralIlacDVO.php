@@ -22,6 +22,8 @@ final class MajistralIlacDVO
     public readonly ?PreparatTuru $preparatTuru = null,
     /** Powder-division type; required when preparatTuru is 3 (s.199) */
     public readonly ?string $bolunmusTozTuru = null,
+    /** Preparation quantity (s.199) */
+    public readonly ?string $preparatAdet = null,
     /** Packaging type - codes 1-3 in the ambalaj-turu registry enum (s.200) */
     public readonly ?AmbalajTuru $ambalajTuru = null,
     /** Packaging size code; the guide lists ~30 codes (1-19, 21-31) - enum candidate for v0.3 (s.200) */
@@ -41,6 +43,7 @@ final class MajistralIlacDVO
         isset($data["islemSiraNo"]) && is_scalar($data["islemSiraNo"]) ? (string) $data["islemSiraNo"] : null,
         isset($data["preparatTuru"]) ? PreparatTuru::tryFrom((string) $data["preparatTuru"]) : null,
         isset($data["bolunmusTozTuru"]) && is_scalar($data["bolunmusTozTuru"]) ? (string) $data["bolunmusTozTuru"] : null,
+        isset($data["preparatAdet"]) && is_scalar($data["preparatAdet"]) ? (string) $data["preparatAdet"] : null,
         isset($data["ambalajTuru"]) ? AmbalajTuru::tryFrom((string) $data["ambalajTuru"]) : null,
         isset($data["ambalajBoyutu"]) ? AmbalajBoyutu::tryFrom((string) $data["ambalajBoyutu"]) : null,
         isset($data["ambalajAdet"]) && is_scalar($data["ambalajAdet"]) ? (string) $data["ambalajAdet"] : null,
@@ -56,6 +59,7 @@ final class MajistralIlacDVO
         "islemSiraNo" => $this->islemSiraNo,
         "preparatTuru" => $this->preparatTuru !== null ? $this->preparatTuru->value : null,
         "bolunmusTozTuru" => $this->bolunmusTozTuru,
+        "preparatAdet" => $this->preparatAdet,
         "ambalajTuru" => $this->ambalajTuru !== null ? $this->ambalajTuru->value : null,
         "ambalajBoyutu" => $this->ambalajBoyutu !== null ? $this->ambalajBoyutu->value : null,
         "ambalajAdet" => $this->ambalajAdet,

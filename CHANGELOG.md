@@ -5,6 +5,34 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.12] — 2026-12-25
+
+### Changed
+
+- **Synced package + pinned bundle updated to spec v0.18.0** (the
+  hizmet-kayit columns completed). **Five columns change DTO:**
+  `tahlilTipi`, `birim`, `sagSol`, `ayniFarkliKesi` and `aciklama` move
+  from `TahlilBilgisiDVO` to **`TahlilSonucDVO`** (Tablo 4.2.1.j.1,
+  s.228-231) — send them on each row of `TahlilBilgisiDVO::$tahlilSonuclari`.
+  `TahlilSonucDVO` is an input row and gets a rule class of its own
+  (`TahlilSonucDVORules`; the package carries 129 rule classes).
+- `DisBilgisiDVO::$ayniFarkliKesi` is typed `AyniFarkliKesi` (was `string`):
+  the five values Tablo 4.2.1.e prints match the enum.
+- **Note:** positional constructor arguments of `TahlilBilgisiDVO` and
+  `TahlilSonucDVO` shift — use named arguments or `fromArray()`.
+  `TahlilBilgisiDVO::$Adet` is the guide's own print of the quantity column
+  (capital A, s.227). BundleLoader pins track v0.18.0 (227 DVOs).
+
+### Added
+
+- Recovered columns: `DisBilgisiDVO::$ozelDurum`, `$disTaahhutNo`,
+  `$cokluOzelDurum` and `$raporTakipNo`; `MajistralIlacDVO::$preparatAdet`;
+  `TahlilBilgisiDVO::$Adet` and `$tahlilSonuclari`;
+  `HastaYatisBilgisiDVO::$yatakKodu`.
+- **Hizmet-kayit column tests** (4): the dental record, the magistral drug
+  and the stay, the lab result row and the lab test — each through
+  `fromArray`/`toArray` and its rule class.
+
 ## [0.8.11] — 2026-12-18
 
 ### Changed

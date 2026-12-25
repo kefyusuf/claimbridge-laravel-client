@@ -35,6 +35,8 @@ final class HastaYatisBilgisiDVO
     public readonly ?string $aciklama = null,
     /** Multiple special-condition codes (s.234) */
     public readonly array $cokluOzelDurum = [],
+    /** Bed code (s.234) */
+    public readonly ?string $yatakKodu = null,
     ) {}
 
     /** @param array<string, mixed> $data */
@@ -52,6 +54,7 @@ final class HastaYatisBilgisiDVO
         isset($data["ozelDurum"]) && is_scalar($data["ozelDurum"]) ? (string) $data["ozelDurum"] : null,
         isset($data["aciklama"]) && is_scalar($data["aciklama"]) ? (string) $data["aciklama"] : null,
         isset($data["cokluOzelDurum"]) && is_array($data["cokluOzelDurum"]) ? $data["cokluOzelDurum"] : [],
+        isset($data["yatakKodu"]) && is_scalar($data["yatakKodu"]) ? (string) $data["yatakKodu"] : null,
         );
     }
 
@@ -70,6 +73,7 @@ final class HastaYatisBilgisiDVO
         "ozelDurum" => $this->ozelDurum,
         "aciklama" => $this->aciklama,
         "cokluOzelDurum" => $this->cokluOzelDurum,
+        "yatakKodu" => $this->yatakKodu,
         ];
     }
 }
