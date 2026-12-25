@@ -5,7 +5,7 @@ declare(strict_types=1);
 namespace ClaimBridge\Medula\Rules\ImzaliRapor;
 
 /**
- * Laravel validation rules for EngellilikRaporDVO — guideVersion 3.1.1, page 330.
+ * Laravel validation rules for EngellilikRaporDVO — guideVersion 3.1.1, page 333.
  *
  * Conditional exceptions from the guide are annotated inline; a field
  * marked required with a linked-takip-style exception stays 'required' —
@@ -24,6 +24,9 @@ final class EngellilikRaporDVORules
         "fotograf" => ['required', 'array'],
         "tesisKodu" => ['required', 'integer', 'max:8'],
         "takipNo" => ['nullable', 'string'],
+        "muracaatTarihi" => ['required', 'date', 'max:10'],
+        "raporTarihi" => ['required', 'date', 'max:10'],
+        "raporBitisTarihi" => ['required', 'date', 'max:10'],
         "raporNo" => ['required', 'string'],
         "muracaatTuru" => ['required', 'string', 'in:1,2'],
         "muracaatNedeni" => ['required', 'string', 'in:1,2,3'],
