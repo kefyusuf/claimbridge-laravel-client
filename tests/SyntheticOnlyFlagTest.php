@@ -47,7 +47,8 @@ final class SyntheticOnlyFlagTest extends TestCase
             }
         }
 
-        $this->assertCount(67, $sensitive);
+        // 69 = the 67 of v0.19.1 plus the two ÜTS identity columns of v0.20.0.
+        $this->assertCount(69, $sensitive);
         $this->assertSame([], $notRecommended);
     }
 

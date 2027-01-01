@@ -5,6 +5,41 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.15] — 2027-01-01
+
+### Changed
+
+- **Synced package + pinned bundle updated to spec v0.20.0** (the ÜTS
+  kesinleştirme methods): 235 DTO classes, 82 enums, 133 rule classes; 80
+  methods and 13 scenarios on the bundle. BundleLoader pins track v0.20.0.
+- **Note:** positional constructor arguments of `MalzemeBilgisiDVO` shift —
+  the three new columns follow `$bayiNo`; use named arguments or
+  `fromArray()`.
+- **`SonucKodu` gains four codes** from the guide's error catalog (s.43-44):
+  `0963` invoice before the ÜTS confirmation, `0964` data differing from
+  the notification, `0965` missing notification number, `0966` notification
+  sent with another service line.
+
+### Added
+
+- **The three tracking columns of a material line** (guide s.48; the
+  line's table prints only `bayiNo`, so the spec registers them with the
+  page's provenance at confidence `inferred`):
+  `MalzemeBilgisiDVO::$seriNo`, `::$lotNo`, `::$kullanimBildirimID`.
+- **The ÜTS kesinleştirme methods** — eight DTO classes, four rule classes
+  and the `UtsKesinlestirmeDurum` enum (`E` kesinleştirilmiş ürün, `H`
+  kesinleştirilmemiş ürün). `utsKullanimKesinlestirme`,
+  `utsKullanimKesinlestirmeSorgu` and `utsKullanimKesinlestirmeIptal`
+  resolve on the bundle and are callable through `ClaimSession::call()`
+  and `MedulaClient::call()`; they have no typed wrapper yet. The identity
+  columns `UtsKesinlestirmeSorguGirisDVO::$tckNo` and
+  `UTSKesinlestirmeKayitDVO::$TCKimlikNo` are sensitive and recommend
+  synthetic-only values.
+- **ÜTS contract tests** (9) and an **end-to-end flow** against sandbox
+  v0.8.8: the invoice of a takip with an unconfirmed unit-tracked material
+  is refused with `0963`, the query answers `E` once the confirmation is
+  made, and the invoice then goes through.
+
 ## [0.8.14] — 2026-12-26
 
 ### Changed

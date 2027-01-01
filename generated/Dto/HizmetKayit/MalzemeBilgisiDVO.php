@@ -58,6 +58,12 @@ final class MalzemeBilgisiDVO
     public readonly ?string $ikNoAlimNo = null,
     /** Vendor identifier of the material supplier (mandatory since 02.07.2018) (s.226) */
     public readonly ?string $bayiNo = null,
+    /** Serial number of a unit-tracked material, sent at hizmet kayit exactly as it was reported to ÜTS. The guide's material table (Tablo 4.2.1.h, s.224-226) does not print this column: its changed-sections history (s.48) lists it among the four fields added to MalzemeBilgisiDVO - "bayiNo", "seriNo", "lotNo", "kullanimBildirimID" - and requires the values to be resent unchanged. No type or length is printed for it there; the ÜTS query row (Tablo 4.2.5.c, s.248) prints String with no length. */
+    public readonly ?string $seriNo = null,
+    /** Lot number of a unit-tracked material, sent at hizmet kayit exactly as it was reported to ÜTS. The guide's material table (Tablo 4.2.1.h, s.224-226) does not print this column: its changed-sections history (s.48) lists it among the four fields added to MalzemeBilgisiDVO and requires the values to be resent unchanged. No type or length is printed for it there; the ÜTS query row (Tablo 4.2.5.c, s.248) prints String with no length. */
+    public readonly ?string $lotNo = null,
+    /** Usage notification number ÜTS returned when the unit-tracked material was reported, sent at hizmet kayit exactly as reported; the confirmation methods key on it. The guide's material table (Tablo 4.2.1.h, s.224-226) does not print this column: its changed-sections history (s.48) lists it among the four fields added to MalzemeBilgisiDVO, and the troubleshooting list makes it mandatory for unit-tracked materials bought after 02.07.2018 (result code 0965, s.44). String(36) as the ÜTS tables print it (Tablo 4.2.5.c and 4.2.6.a, s.248-249). Guide-verbatim parameter name with a capital ID. */
+    public readonly ?string $kullanimBildirimID = null,
     /** Report tracking number (s.226) */
     public readonly ?string $raporTakipNo = null,
     /** R (Sag) / L (Sol) side code (s.226) */
@@ -94,6 +100,9 @@ final class MalzemeBilgisiDVO
         isset($data["ihaleKesinlesmeTarihi"]) && is_scalar($data["ihaleKesinlesmeTarihi"]) ? (string) $data["ihaleKesinlesmeTarihi"] : null,
         isset($data["ikNoAlimNo"]) && is_scalar($data["ikNoAlimNo"]) ? (string) $data["ikNoAlimNo"] : null,
         isset($data["bayiNo"]) && is_scalar($data["bayiNo"]) ? (string) $data["bayiNo"] : null,
+        isset($data["seriNo"]) && is_scalar($data["seriNo"]) ? (string) $data["seriNo"] : null,
+        isset($data["lotNo"]) && is_scalar($data["lotNo"]) ? (string) $data["lotNo"] : null,
+        isset($data["kullanimBildirimID"]) && is_scalar($data["kullanimBildirimID"]) ? (string) $data["kullanimBildirimID"] : null,
         isset($data["raporTakipNo"]) && is_scalar($data["raporTakipNo"]) ? (string) $data["raporTakipNo"] : null,
         isset($data["sagSol"]) && is_scalar($data["sagSol"]) ? (string) $data["sagSol"] : null,
         isset($data["birlikteYapilanIslemSUTKodu"]) && is_scalar($data["birlikteYapilanIslemSUTKodu"]) ? (string) $data["birlikteYapilanIslemSUTKodu"] : null,
@@ -127,6 +136,9 @@ final class MalzemeBilgisiDVO
         "ihaleKesinlesmeTarihi" => $this->ihaleKesinlesmeTarihi,
         "ikNoAlimNo" => $this->ikNoAlimNo,
         "bayiNo" => $this->bayiNo,
+        "seriNo" => $this->seriNo,
+        "lotNo" => $this->lotNo,
+        "kullanimBildirimID" => $this->kullanimBildirimID,
         "raporTakipNo" => $this->raporTakipNo,
         "sagSol" => $this->sagSol,
         "birlikteYapilanIslemSUTKodu" => $this->birlikteYapilanIslemSUTKodu,
