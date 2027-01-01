@@ -5,6 +5,36 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.16] — 2027-01-01
+
+### Changed
+
+- **Synced package + pinned bundle updated to spec v0.20.1** (privacy
+  placeholders): two scenario contracts carry `SYNTHETIC_*` placeholders only
+  in their personal columns, and nineteen identity, name, contact and
+  address columns are `sensitive: true` and recommend synthetic-only values
+  (69 → 88) — `KemikIligiTCIleOkuGirisDVO::$tcNo`,
+  `YesilKartliSevkliHastaGirisDVO::$hastaTCKNo`, the commitment holder's
+  address, phone number, e-mail and name on `TaahhutDVO`, and the
+  physicians' names `$drAdi` / `$drSoyadi` on four DTOs. No DTO property,
+  type or rule changes: the package keeps 235 DTO classes and 133 rule
+  classes.
+
+### Added
+
+- **Privacy placeholder tests** (3): every personal column of every scenario
+  on the pinned bundle is a `SYNTHETIC_*` placeholder and no 11-digit value
+  is published; the nineteen flagged columns arrive as sensitive; and the
+  package's own tests carry no person-shaped example value — the last test
+  scans them.
+
+### Fixed
+
+- **The package's own tests carry placeholders only.** The generated-rules
+  tests used a citizen-ID shaped number for `hastaTCKimlikNo`; they use
+  `SYNTHETIC_1` now — eleven characters, the column's maximum (`max:11`),
+  so the payload still passes the generated rules.
+
 ## [0.8.15] — 2027-01-01
 
 ### Changed

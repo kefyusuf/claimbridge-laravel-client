@@ -23,10 +23,12 @@ final class RulesIntegrationTest extends TestCase
     #[Test]
     public function valid_payload_passes_the_generated_rules(): void
     {
+        // The citizen-ID column takes eleven characters at most on the
+        // generated rules (max:11): SYNTHETIC_1 is a placeholder that fits.
         $validator = Validator::make(
             [
                 'saglikTesisKodu' => 1,
-                'hastaTCKimlikNo' => '10000000001',
+                'hastaTCKimlikNo' => 'SYNTHETIC_1',
                 'sigortaliTuru' => '1',
                 'bransKodu' => '1',
                 'devredilenKurum' => '1',
@@ -62,7 +64,7 @@ final class RulesIntegrationTest extends TestCase
     {
         $payload = [
             'saglikTesisKodu' => 1,
-            'hastaTCKimlikNo' => '10000000001',
+            'hastaTCKimlikNo' => 'SYNTHETIC_1',
             'sigortaliTuru' => '1',
             'bransKodu' => '1',
             'devredilenKurum' => '1',
@@ -85,7 +87,7 @@ final class RulesIntegrationTest extends TestCase
     {
         $payload = [
             'saglikTesisKodu' => 1,
-            'hastaTCKimlikNo' => '10000000001',
+            'hastaTCKimlikNo' => 'SYNTHETIC_1',
             'sigortaliTuru' => '1',
             'bransKodu' => '1',
             'devredilenKurum' => '1',
