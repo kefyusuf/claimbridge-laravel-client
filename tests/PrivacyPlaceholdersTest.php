@@ -26,7 +26,10 @@ final class PrivacyPlaceholdersTest extends TestCase
     /** A placeholder, or the sandbox's ten-zero phone for the String(10) column. */
     private const PLACEHOLDER = '/^(SYNTHETIC_|0{10}$|<|%|\$)/';
 
-    /** @return list<string> the offending paths, never the values */
+    /**
+     * @param  array<array-key, mixed>  $node
+     * @return list<string> the offending paths, never the values
+     */
     private function personalValues(array $node, string $path = ''): array
     {
         $offending = [];
@@ -96,8 +99,10 @@ final class PrivacyPlaceholdersTest extends TestCase
         // A province code is an administrative code and stays unflagged.
         $taahhut = $bundle->dvoById('TaahhutDVO');
         $this->assertIsArray($taahhut);
-        $flags = array_column($taahhut['fields'] ?? [], 'sensitive', 'name');
-        $this->assertSame(false, $flags['adressIlPlaka'] ?? null);
+        $fields = $taahhut['fields'] ?? null;
+        $this->assertIsArray($fields);
+        $flags = array_column($fields, 'sensitive', 'name');
+        $this->assertFalse($flags['adressIlPlaka'] ?? null);
     }
 
     #[Test]

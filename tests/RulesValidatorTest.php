@@ -30,7 +30,8 @@ final class RulesValidatorTest extends TestCase
     {
         return [
             'saglikTesisKodu' => 1,
-            'hastaTCKimlikNo' => '10000000001',
+            // Eleven characters, the column's maximum on the generated rules.
+            'hastaTCKimlikNo' => 'SYNTHETIC_1',
             'sigortaliTuru' => '1',
             'devredilenKurum' => '1',
             'provizyonTarihi' => '2026-11-28',
