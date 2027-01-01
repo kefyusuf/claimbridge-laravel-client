@@ -182,15 +182,13 @@ final class UtsKesinlestirmeTest extends TestCase
         $this->assertSame('SYNTHETIC_TC_000000001', $row->TCKimlikNo);
         $this->assertSame(self::KAYIT_ROW, $row->toArray());
 
+        // Tablo 4.2.5.c: E = kesinleştirilmiş ürün, H = kesinleştirilmemiş
+        // ürün — fromArray resolves the code, toArray gives it back.
         $confirmed = UTSKesinlestirmeKayitDVO::fromArray(array_replace(self::KAYIT_ROW, ['durum' => 'E']));
-        $this->assertSame('E', $confirmed->durum?->value);
-        // E = kesinleştirilmiş ürün, H = kesinleştirilmemiş ürün.
+        $this->assertSame(UtsKesinlestirmeDurum::KesinlestirilmisUrun, $confirmed->durum);
         $this->assertSame(
-            ['E', 'H'],
-            array_map(
-                static fn (UtsKesinlestirmeDurum $case): string => $case->value,
-                UtsKesinlestirmeDurum::cases(),
-            ),
+            array_replace(self::KAYIT_ROW, ['durum' => 'E']),
+            $confirmed->toArray(),
         );
     }
 

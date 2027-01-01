@@ -43,6 +43,10 @@ final class MalzemeBilgisiDVORules
         "ihaleKesinlesmeTarihi" => ['nullable', 'date', 'max:10'],
         "ikNoAlimNo" => ['nullable', 'string', 'max:25'],
         "bayiNo" => ['required', 'string', 'max:13'],
+        "seriNo" => ['nullable', 'string'],
+        "lotNo" => ['nullable', 'string'],
+        // conditional: unit-tracked material bought after 02.07.2018
+        "kullanimBildirimID" => ['nullable', 'string', 'max:36'],
         "raporTakipNo" => ['nullable', 'string'],
         "sagSol" => ['nullable', 'string', 'max:1'],
         "birlikteYapilanIslemSUTKodu" => ['nullable', 'string'],
